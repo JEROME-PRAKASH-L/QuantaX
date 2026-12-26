@@ -1,0 +1,284 @@
+.about {
+  position: relative;
+  isolation: isolate;
+}
+.about em {
+  font-style: normal;
+  color: transparent;
+  background: linear-gradient(100deg, #8edfff, #347aff 38%, #a780ff);
+  background-clip: text;
+}
+.orb {
+  width: min(33%, 465px);
+  position: absolute;
+  top: 0;
+  right: 2%;
+  z-index: -1;
+  pointer-events: none;
+  mask-image: linear-gradient(black 68%, transparent 95%);
+  background: radial-gradient(closest-side, #1f3d9866, transparent);
+}
+.about :global(.stats) a {
+  display: block;
+  border-top: 1px solid #ffffff18;
+  padding-top: 24px;
+  position: relative;
+}
+.about :global(.stats) a:before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  background: linear-gradient(90deg, #5ce3ff, #736cff);
+  scale: 0 1;
+  transform-origin: left;
+  transition: scale 0.45s;
+}
+.about :global(.stats) a:is(:hover, :focus-visible):before {
+  scale: 1 1;
+}
+.about svg {
+  display: inline-block;
+  margin-left: 5px;
+  transition: translate 0.3s;
+}
+.about a:is(:hover, :focus-visible) svg {
+  translate: 5px;
+}
+.pieces {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+.piece {
+  --tint: #739fff;
+  position: relative;
+  border: 1px solid #ffffff20;
+  border-radius: 24px;
+  padding: 24px;
+  isolation: isolate;
+  overflow: hidden;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 255px;
+  background:
+    radial-gradient(
+      ellipse at top left,
+      color-mix(in srgb, var(--tint) 15%, transparent),
+      transparent 83%
+    ),
+    #0a0b13;
+  transition:
+    border-color 0.3s,
+    background-color 0.4s;
+}
+.piece:nth-child(3n + 2) {
+  --tint: #af87ff;
+}
+.piece:nth-child(3n) {
+  --tint: #62dbf3;
+}
+.piece strong {
+  display: block;
+  font: 500 clamp(20px, 1.6vw, 27px)/1.16 var(--display);
+  letter-spacing: -0.04em;
+  color: #f3f6ff;
+  transition: translate 0.5s;
+  text-wrap: balance;
+}
+.form {
+  width: 142px;
+  height: 142px;
+  margin: -12px 0 12px -14px;
+  color: var(--tint);
+  transition:
+    translate 0.6s,
+    rotate 0.8s,
+    opacity 0.4s,
+    scale 0.6s;
+}
+.plus {
+  position: absolute;
+  top: 23px;
+  right: 23px;
+  transition: rotate 0.4s;
+  color: #c6cee1;
+}
+.piece:is(:hover, :focus-visible, [aria-expanded="true"]) {
+  background-color: color-mix(in srgb, var(--tint) 12%, #090a11);
+  border-color: var(--tint);
+}
+.piece:is(:hover, :focus-visible) .form {
+  rotate: 45deg;
+  scale: 1.09;
+}
+.piece span {
+  position: absolute;
+  inset: 88px 24px 20px;
+  font-size: 15px;
+  line-height: 1.58;
+  color: #d3d8eb;
+  opacity: 0;
+  translate: 0 14px;
+  transition:
+    opacity 0.32s,
+    translate 0.38s;
+}
+.piece[aria-expanded="true"] .form {
+  translate: 90% -22px;
+  rotate: 120deg;
+  scale: 2.2;
+  opacity: 0.11;
+  z-index: -1;
+}
+.piece[aria-expanded="true"] strong {
+  position: absolute;
+  top: 24px;
+  left: 24px;
+  right: 45px;
+  font-size: 20px;
+  animation: reveal 0.4s;
+}
+.piece[aria-expanded="true"] span {
+  opacity: 1;
+  translate: 0;
+}
+.piece[aria-expanded="true"] .plus {
+  rotate: 45deg;
+}
+.quotes {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  touch-action: pan-y pinch-zoom;
+}
+.quotes:after {
+  content: "“";
+  position: absolute;
+  top: -0.29em;
+  right: 0.015em;
+  color: #607eff15;
+  font: 700 min(50vw, 790px)/1 var(--display);
+  z-index: -1;
+  transition:
+    rotate 0.6s,
+    scale 0.5s;
+}
+.quotes:hover:after {
+  rotate: -8deg;
+  scale: 1.06;
+}
+.quotes button:hover {
+  background: #2553d4;
+  color: white;
+}
+@keyframes reveal {
+  from {
+    translate: 0 7px;
+    opacity: 0.3;
+  }
+}
+@media (max-width: 1160px) {
+  .pieces {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .piece {
+    min-height: 220px;
+  }
+}
+@media (max-width: 760px) {
+  .about h2 {
+    font-size: clamp(30px, 7.7vw, 49px);
+  }
+  .orb {
+    width: 39%;
+    right: -8%;
+    top: 19px;
+    opacity: 0.8;
+  }
+  .about svg {
+    display: none;
+  }
+  .pieces {
+    gap: 10px;
+  }
+  .piece {
+    min-height: 228px;
+    border-radius: 18px;
+    padding: 15px;
+    justify-content: space-between;
+  }
+  .piece span {
+    inset: 74px 13px 12px;
+    font-size: 13px;
+    line-height: 1.4;
+  }
+  .piece strong,
+  .piece[aria-expanded="true"] strong {
+    font-size: 16px;
+    overflow-wrap: anywhere;
+  }
+  .piece[aria-expanded="true"] strong {
+    top: 19px;
+    left: 13px;
+    right: 13px;
+  }
+  .piece[aria-expanded="true"] .plus {
+    top: auto;
+    bottom: 9px;
+    right: 9px;
+  }
+  .plus {
+    top: 15px;
+    right: 14px;
+  }
+  .form {
+    width: min(29vw, 130px);
+    height: auto;
+    margin: 12px 0 0 -8px;
+  }
+  .quotes {
+    padding: 30px 24px;
+  }
+}
+@media (max-width: 540px) {
+  .pieces {
+    grid-template-columns: 1fr;
+  }
+  .piece {
+    min-height: 142px;
+    flex-direction: row;
+    align-items: center;
+    gap: 14px;
+    padding: 15px 36px 15px 16px;
+  }
+  .piece strong {
+    font-size: 19px;
+    flex: 1;
+  }
+  .piece[aria-expanded="true"] strong {
+    font-size: 18px;
+    left: 16px;
+  }
+  .piece span {
+    inset: 52px 28px 16px 16px;
+    font-size: 14px;
+  }
+  .form {
+    margin: 0;
+    width: 31%;
+  }
+  .piece[aria-expanded="true"] .form {
+    translate: 160%;
+  }
+}
+@media (max-width: 360px) {
+  .piece {
+    min-height: 162px;
+  }
+  .piece span {
+    top: 62px;
+  }
+}

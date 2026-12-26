@@ -1,0 +1,71 @@
+.word {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  font: 600 min(24.8vw, 398px)/1.1 var(--display);
+  letter-spacing: -0.065em;
+  padding-right: 0.065em;
+  margin-block: clamp(35px, 4vw, 70px);
+  perspective: 1000px;
+  user-select: none;
+  touch-action: pan-y pinch-zoom;
+  background: radial-gradient(ellipse at center, #1226884d, transparent 68%);
+}
+.word > span {
+  transform: translateY(var(--lift, 0)) rotateX(var(--pitch, 0deg))
+    rotateY(var(--yaw, 0deg));
+  transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.15, 1);
+  transform-style: preserve-3d;
+  pointer-events: none;
+  filter: drop-shadow(0 0.01em 0 #3447a3) drop-shadow(0 0.016em 0 #0c164b);
+}
+.word > span > span {
+  display: block;
+  /* Keep the glyph overhang visible inside the clipped gradient. */
+  padding-inline: 0.08em;
+  margin-inline: -0.08em;
+  color: transparent;
+  background:
+    radial-gradient(
+      circle 0.44em at calc(50% + var(--light-x, -1em)) var(--light-y, 50%),
+      #fff,
+      #7effffe0 28%,
+      #826bff6b 61%,
+      transparent
+    ),
+    linear-gradient(
+      174deg,
+      #496bc5 10%,
+      #afcfff 23%,
+      #f8fbff 36%,
+      #7fa6ff 45%,
+      #223c98 55%,
+      #5676f8 70%,
+      #181637 94%
+    );
+  background-clip: text;
+  -webkit-text-stroke: 0.002em #a6c7ff87;
+  animation: tide 7s ease-in-out var(--delay) infinite;
+}
+.word > span:last-child {
+  margin-left: 0.055em;
+  filter: drop-shadow(0 0.01em 0 #4b3dab) drop-shadow(0 0.016em 0 #211952)
+    hue-rotate(14deg);
+}
+@keyframes tide {
+  0%,
+  100% {
+    transform: translateY(-0.019em) rotateX(7deg);
+  }
+  50% {
+    transform: translateY(0.019em) rotateX(-7deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .word > span {
+    transform: none;
+  }
+  .word > span > span {
+    animation: none;
+  }
+}

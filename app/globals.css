@@ -1,0 +1,761 @@
+@import "tailwindcss";
+:root {
+  --display: "Space Grotesk Variable", sans-serif;
+  color-scheme: dark;
+  --line: #ffffff22;
+}
+body {
+  background: #050508;
+  color: #f7f8ff;
+  font:
+    16px/1.6 "Inter Variable",
+    sans-serif;
+  overflow-x: clip;
+}
+button,
+a {
+  cursor: pointer;
+  transition:
+    color 0.22s,
+    background-color 0.22s,
+    translate 0.25s,
+    box-shadow 0.3s;
+}
+a:hover,
+button:hover {
+  color: #98cfff;
+}
+:focus-visible {
+  outline: 2px solid #66daff;
+  outline-offset: 4px;
+}
+.shell {
+  width: min(87%, 1400px);
+  margin-inline: auto;
+}
+header.shell {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: 24px;
+  height: 74px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px 0 30px;
+  border: 1px solid var(--line);
+  background: #0c0e1899;
+  backdrop-filter: blur(23px);
+  border-radius: 48px;
+  z-index: 20;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  font: 700 30px var(--display);
+  letter-spacing: -2px;
+}
+.brand span,
+.core {
+  width: 31px;
+  height: 28px;
+  color: transparent;
+  background: url("../public/x.svg") center/contain no-repeat;
+  animation: enter 0.85s both;
+}
+nav,
+.actions,
+.base,
+.row,
+.start,
+.primary,
+.actions a,
+.base a,
+footer a {
+  display: flex;
+  align-items: center;
+}
+nav {
+  gap: clamp(16px, 2.5vw, 45px);
+  font-size: 14px;
+  color: #c4c6d4;
+}
+nav a {
+  position: relative;
+}
+nav a[aria-current] {
+  color: white;
+}
+nav a[aria-current]:after {
+  content: "";
+  position: absolute;
+  bottom: -9px;
+  left: calc(50% - 2px);
+  background: #508bff;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  box-shadow: 0 0 10px #227aff;
+}
+header button {
+  display: none;
+}
+.start,
+.primary,
+.actions a {
+  justify-content: center;
+  gap: 13px;
+  border-radius: 40px;
+  font-weight: 550;
+  white-space: nowrap;
+}
+.start {
+  background: white;
+  color: #090b13;
+  padding: 12px 21px;
+  font-size: 14px;
+}
+.start:hover {
+  background: #d4e8ff;
+  color: black;
+}
+#home {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background:
+    radial-gradient(
+      ellipse 41% 53% at 74% 50%,
+      #182d87 0%,
+      #0b153e 37%,
+      transparent 84%
+    ),
+    radial-gradient(ellipse 30% 36% at 91% 65%, #34166180, transparent),
+    linear-gradient(180deg, #060710, #04050b 82%, #050508);
+}
+.hero {
+  min-height: max(740px, 100svh);
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding-block: 130px 100px;
+  pointer-events: none;
+}
+.hero a,
+.hero button {
+  pointer-events: auto;
+}
+.copy {
+  animation: enter 0.85s both;
+}
+.label,
+.eyebrow,
+.base a {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  text-transform: uppercase;
+  font-size: 12px;
+  font-weight: 550;
+  letter-spacing: 0.17em;
+  color: #91b9ff;
+}
+.label i,
+.eyebrow:before {
+  content: "";
+  display: block;
+  height: 2px;
+  width: 36px;
+  background: linear-gradient(90deg, #285bff, #69e6ff);
+  box-shadow: 0 0 14px #157fffaa;
+}
+h1,
+h2,
+h3,
+.stat {
+  font-family: var(--display);
+  letter-spacing: -0.055em;
+  line-height: 1.04;
+  font-weight: 550;
+}
+.hero h1 {
+  font-size: clamp(68px, 7.2vw, 120px);
+  letter-spacing: -0.072em;
+  margin: 27px 0 23px;
+}
+.hero h1 em {
+  color: transparent;
+  background: linear-gradient(
+    110deg,
+    #56dfff,
+    #377bff 36%,
+    #7162ff 72%,
+    #b98aff
+  );
+  background-clip: text;
+}
+.intro {
+  font-size: clamp(17px, 1.32vw, 21px);
+  line-height: 1.65;
+  max-width: min(39vw, 540px);
+  color: #b2b6c8;
+  letter-spacing: -0.015em;
+}
+.actions {
+  gap: 16px;
+  margin-top: 38px;
+}
+.primary,
+.actions a {
+  display: inline-flex;
+  height: 56px;
+  padding: 0 26px;
+  font-size: 15px;
+  border: 1px solid #ffffff37;
+  background: #ffffff04;
+}
+.primary,
+.actions .primary {
+  background: linear-gradient(110deg, #296aff, #2b53ff);
+  box-shadow: 0 5px 32px #174dff44;
+  color: white;
+}
+.primary:hover,
+.actions a:hover {
+  box-shadow: 0 0 35px #225eff77;
+  translate: 0 -3px;
+  color: white;
+}
+.base {
+  position: absolute;
+  bottom: 36px;
+  width: 100%;
+  justify-content: space-between;
+}
+.base a {
+  color: #aaaec1;
+  font-size: 10px;
+}
+.base a svg {
+  animation: drop 2s infinite;
+  color: #94baff;
+}
+.base button,
+.quotes button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #ffffff06;
+  border: 1px solid var(--line);
+}
+.sky,
+.scene,
+.ring,
+.fallback,
+.sky i {
+  position: absolute;
+  pointer-events: none;
+}
+.sky {
+  inset: 0;
+  mask-image: linear-gradient(90deg, #0003, #000);
+}
+.sky i {
+  background: #b4d8ff;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  box-shadow: 0 0 7px 1px #347dff;
+}
+.scene {
+  width: min(52vw, 83svh, 860px);
+  aspect-ratio: 1;
+  left: 74%;
+  top: 51%;
+  transform: translate(-50%, -50%);
+}
+.scene:before {
+  content: "";
+  position: absolute;
+  inset: 88% 13% 0;
+  background: radial-gradient(ellipse, #517aff99, transparent 67%);
+  filter: blur(14px);
+  transform: scaleY(0.55);
+}
+.ring {
+  width: 130%;
+  height: 46%;
+  left: -15%;
+  top: 28%;
+  transform: rotate(-26deg);
+  border-radius: 50%;
+  border: 1px solid #6099ff40;
+  box-shadow: 0 -2px 14px #317fff13;
+}
+.ring.second {
+  transform: rotate(-32deg) scale(1.16, 0.92);
+  opacity: 0.47;
+}
+.ring:before,
+.ring:after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: -3px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: white;
+  box-shadow:
+    0 0 9px 3px #398eff,
+    0 0 39px 8px #195eff;
+}
+.ring:after {
+  left: auto;
+  right: 19.5%;
+  top: 10%;
+}
+.fallback {
+  inset: 16%;
+  background: linear-gradient(
+    145deg,
+    #fbffff,
+    #247aff 14%,
+    #050928 28%,
+    #97ccff 45%,
+    #193ab0 50%,
+    #030826 62%,
+    #825cff 80%,
+    white
+  );
+  clip-path: polygon(
+    0 0,
+    30% 0,
+    50% 29%,
+    70% 0,
+    100% 0,
+    65% 50%,
+    100% 100%,
+    70% 100%,
+    50% 71%,
+    30% 100%,
+    0 100%,
+    35% 50%
+  );
+  color: transparent;
+  animation: drift 5s ease-in-out infinite alternate;
+}
+.paused .fallback {
+  animation-play-state: paused;
+}
+.cursor {
+  position: fixed;
+  left: -12px;
+  top: -12px;
+  z-index: 40;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  box-shadow: 0 0 90px 40px #387dff16;
+  pointer-events: none;
+}
+.section {
+  padding-block: clamp(72px, 8vw, 140px);
+  border-top: 1px solid #ffffff14;
+}
+.section-title {
+  font-size: clamp(40px, 5.2vw, 84px);
+  margin: 20px 0 52px;
+  color: #f7f8ff;
+}
+.columns,
+.split {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 5vw;
+  color: #a8aec2;
+}
+h3 {
+  color: white;
+  font-size: 24px;
+  line-height: 1.18;
+  letter-spacing: -0.035em;
+  margin-bottom: 16px;
+}
+.stats {
+  margin-top: 65px;
+  text-align: left;
+}
+.stat {
+  display: block;
+  font-size: 60px;
+  color: #83abff;
+}
+.split {
+  grid-template-columns: 1fr 1fr;
+  align-items: start;
+}
+.split > div:first-child {
+  position: sticky;
+  top: 160px;
+}
+.universe {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  background: radial-gradient(#152570, transparent 68%);
+  animation: spin 90s linear infinite;
+}
+.universe:before,
+.universe:after {
+  content: "";
+  position: absolute;
+  inset: 6%;
+  border: 1px solid #5478ff66;
+  border-radius: 50%;
+}
+.universe:after {
+  inset: 25%;
+}
+.universe button,
+.core {
+  position: absolute;
+  translate: -50% -50%;
+  display: grid;
+  place-items: center;
+  z-index: 1;
+  width: 11%;
+  aspect-ratio: 1;
+  animation: spin 90s linear infinite reverse;
+}
+.universe button {
+  background: #0f1528;
+  border: 1px solid #ffffff33;
+  border-radius: 50%;
+  padding: 2.45%;
+  font-size: 11px;
+}
+.universe button[aria-pressed="true"] {
+  background: #2459ff;
+  color: white;
+  box-shadow: 0 0 30px #497aff;
+}
+.core {
+  top: 50%;
+  left: 50%;
+  width: 16%;
+  height: auto;
+}
+.universe:is(:hover, :focus-within),
+.universe:is(:hover, :focus-within) * {
+  animation-play-state: paused;
+}
+.quotes {
+  background: linear-gradient(130deg, #131931, #090911 65%);
+  border: 1px solid var(--line);
+  padding: 30px;
+  border-radius: 22px;
+}
+.quotes {
+  padding: 6%;
+  margin-bottom: 100px;
+}
+.quotes span {
+  display: block;
+  margin: 35px 0 12px;
+  color: #91b9ff;
+  letter-spacing: 0.25em;
+}
+blockquote {
+  font: 500 clamp(23px, 3vw, 48px)/1.25 var(--display);
+  letter-spacing: -0.04em;
+  max-width: 950px;
+  margin-bottom: 28px;
+}
+.quotes button {
+  display: inline-grid;
+  margin: 30px 10px 0 0;
+}
+footer a {
+  gap: 7px;
+  margin-bottom: 9px;
+  font-size: 14px;
+}
+.row {
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  color: #adb2c4;
+  font-size: 14px;
+}
+@keyframes spin {
+  to {
+    rotate: 360deg;
+  }
+}
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(25px) rotateX(12deg);
+  }
+}
+@keyframes drop {
+  50% {
+    transform: translateY(6px);
+  }
+}
+@keyframes drift {
+  from {
+    transform: perspective(900px) rotateX(-8deg) translateY(4px);
+  }
+  to {
+    transform: perspective(900px) rotateX(9deg) translateY(-6px);
+  }
+}
+@media (max-width: 1050px) {
+  header.shell {
+    top: 16px;
+    height: 64px;
+    padding: 0 20px;
+  }
+  header button {
+    display: block;
+  }
+  .start {
+    margin-left: auto;
+    margin-right: 18px;
+    padding: 9px 16px;
+  }
+  nav {
+    display: none;
+  }
+  nav.open {
+    display: grid;
+    position: absolute;
+    top: 110%;
+    left: 0;
+    width: 100%;
+    padding: 28px;
+    background: #0a0d19;
+    border: 1px solid var(--line);
+    border-radius: 26px;
+    animation: enter 0.3s;
+  }
+  nav a[aria-current]:after {
+    display: none;
+  }
+  .hero h1 {
+    font-size: 7.6vw;
+  }
+  .actions a {
+    font-size: 13px;
+    padding: 0 16px;
+  }
+}
+@media (max-width: 760px) {
+  .shell {
+    width: 90%;
+  }
+  .brand {
+    font-size: 24px;
+  }
+  .brand span {
+    width: 25px;
+  }
+  .start {
+    font-size: 12px;
+    gap: 6px;
+    margin-right: 10px;
+    padding: 8px 12px;
+  }
+  header.shell {
+    padding: 0 14px 0 19px;
+    height: 56px;
+  }
+  #home {
+    background:
+      radial-gradient(ellipse 72% 31% at 50% 73%, #152571, transparent), #050508;
+  }
+  .hero {
+    min-height: 100svh;
+    align-items: flex-start;
+    padding: 116px 0 calc(min(91vw, 440px) + 66px);
+  }
+  .hero h1 {
+    font-size: min(13.7vw, 80px);
+    margin: 16px 0;
+  }
+  .intro {
+    max-width: 490px;
+    font-size: 15px;
+  }
+  .label,
+  .eyebrow {
+    font-size: 10px;
+  }
+  .actions {
+    margin-top: 24px;
+    gap: 9px;
+  }
+  .actions a {
+    height: 47px;
+    padding: 0 12px;
+    font-size: clamp(11px, 3.2vw, 14px);
+    gap: 6px;
+  }
+  .scene {
+    width: min(94vw, 450px);
+    left: 50%;
+    top: auto;
+    bottom: 44px;
+    transform: translateX(-50%);
+  }
+  .base {
+    bottom: 14px;
+  }
+  .columns,
+  .split {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  .stats {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    font-size: 12px;
+  }
+  .stat {
+    font-size: 40px;
+  }
+  .split > div:first-child {
+    position: static;
+  }
+  .universe button {
+    font-size: 9px;
+  }
+  .section-title {
+    margin-bottom: 32px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *:before,
+  *:after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+.universe button {
+  transform: perspective(450px) translateZ(0);
+  transition:
+    transform 0.4s,
+    box-shadow 0.4s;
+}
+.universe button:is(:hover, :focus-visible) {
+  transform: perspective(450px) translateZ(80px) rotateY(-14deg);
+}
+.route {
+  animation: arrive 0.35s ease-out;
+}
+@keyframes arrive {
+  from {
+    opacity: 0.35;
+  }
+}
+.orbit {
+  transform: perspective(1050px) rotateX(32deg) rotateZ(-8deg) scale(0.92);
+}
+.orbit .universe button {
+  box-shadow:
+    0 4px 0 #273257,
+    0 12px 26px #0006;
+}
+.orbit .universe button[aria-pressed="true"] {
+  box-shadow:
+    0 4px 0 #1832d3,
+    0 0 32px #2563ff;
+}
+@media (max-width: 760px) {
+  .orbit {
+    transform: perspective(800px) rotateX(23deg) scale(0.96);
+  }
+}
+@media (max-width: 365px) {
+  .actions a {
+    padding: 0 8px;
+    gap: 3px;
+  }
+  .actions {
+    gap: 5px;
+  }
+  .start {
+    padding: 8px 10px;
+    font-size: 11px;
+  }
+}
+/* Clip the rotating orbital plane beyond the viewport without creating a scroll container. */
+.route {
+  overflow-x: clip;
+}
+.scrollProgress {
+  position: fixed;
+  inset: 0 0 auto;
+  height: 2px;
+  z-index: 21;
+  background: linear-gradient(90deg, #2b77ff, #6d5bf4, #7ee7ff);
+  box-shadow: 0 0 14px #298bff8c;
+  transform-origin: left;
+  transform: scaleX(0);
+  pointer-events: none;
+}
+.primary,
+.start {
+  overflow: hidden;
+  position: relative;
+}
+.primary:after,
+.start:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 25%,
+    #ffffff40,
+    transparent 70%
+  );
+  translate: -110% 0;
+  pointer-events: none;
+}
+.primary:is(:hover, :focus-visible):after,
+.start:is(:hover, :focus-visible):after {
+  translate: 110% 0;
+  transition: translate 0.72s;
+}
+.primary svg,
+.start svg,
+.actions a svg {
+  transition: transform 0.32s;
+}
+.primary:hover svg,
+.start:hover svg {
+  transform: translate(2px, -2px);
+}
+.actions a:last-child:hover svg {
+  transform: translateX(4px);
+}
+nav a[aria-current]:after {
+  animation: pop 0.32s both;
+}
+@keyframes pop {
+  from {
+    scale: 0;
+    translate: 0 4px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  section[id]:not(#home) {
+    scroll-margin-top: 90px;
+  }
+}

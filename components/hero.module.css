@@ -1,0 +1,319 @@
+.home {
+  --light: #3261ff;
+  --halo: #6541ed;
+  --end: #ae89ff;
+  --first: #71e6ff;
+}
+.home[data-tone="1"] {
+  --light: #00aeed;
+  --halo: #02d4b5;
+  --end: #65ffc6;
+  --first: #e8ffff;
+}
+.home[data-tone="2"] {
+  --light: #ff6a46;
+  --halo: #fe3f76;
+  --end: #ff679e;
+  --first: #ffeda4;
+}
+.home:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background:
+    radial-gradient(
+      ellipse 48% 61% at 75% 48%,
+      color-mix(in srgb, var(--light) 32%, #060711),
+      transparent 93%
+    ),
+    #05070f;
+  transition: opacity 0.7s;
+}
+.home:not([data-tone="0"]):before {
+  opacity: 0.95;
+}
+.home :global(.sky i:nth-child(5n)) {
+  animation: sparkle 3s ease-in-out alternate infinite;
+}
+.home :global(.copy) {
+  animation: none;
+}
+.home :global(.label),
+.home :global(.intro),
+.home :global(.actions) {
+  animation: lift 0.7s both;
+}
+.home :global(.intro) {
+  animation-delay: 0.25s;
+}
+.home :global(.actions) {
+  animation-delay: 0.34s;
+}
+.home h1 {
+  perspective: 850px;
+}
+.line {
+  display: block;
+  transform-origin: 50% 100%;
+  animation: lift 0.85s cubic-bezier(0.2, 0.74, 0.17, 1) both;
+}
+.line + .line {
+  animation-delay: 0.13s;
+}
+.home h1 .line em {
+  font-style: normal;
+  background: linear-gradient(
+    111deg,
+    var(--first),
+    var(--light) 25%,
+    var(--halo) 49%,
+    var(--end) 69%,
+    var(--first) 85%,
+    var(--light)
+  );
+  background-clip: text;
+  background-size: 155% 100%;
+  padding-right: 0.04em;
+  animation: glint 7s ease-in-out infinite alternate;
+}
+.trails {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.halo {
+  position: absolute;
+  inset: -3%;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse,
+    color-mix(in srgb, var(--light) 36%, transparent),
+    transparent 67%
+  );
+  animation: breathe 5s ease-in-out alternate infinite;
+}
+.home :global(.scene:before) {
+  background: radial-gradient(ellipse, var(--light), transparent 65%);
+  opacity: 0.79;
+}
+.home :global(.ring) {
+  border-color: color-mix(in srgb, var(--light) 28%, transparent);
+  animation: orbit 9s ease-in-out infinite alternate;
+}
+.home :global(.ring.second) {
+  animation-delay: -5s;
+  animation-duration: 12s;
+}
+.home :global(.ring:before),
+.home :global(.ring:after) {
+  box-shadow:
+    0 0 8px 3px var(--light),
+    0 0 28px 8px var(--halo);
+}
+.home[data-tone="1"] :global(.fallback) {
+  background: repeating-linear-gradient(
+    0deg,
+    #12a2cf,
+    #53ffda 2px,
+    #092547 3px,
+    #0a234d 5px
+  );
+}
+.home[data-tone="2"] :global(.fallback) {
+  background: radial-gradient(#ffd780 1.3px, #ec643687 1.6px, transparent 2.5px)
+    0 0/4px 4px;
+}
+.handle {
+  position: absolute;
+  inset: 11%;
+  border-radius: 18%;
+  pointer-events: auto;
+  cursor: grab;
+  touch-action: pan-y pinch-zoom;
+  -webkit-tap-highlight-color: transparent;
+}
+.handle:active {
+  cursor: grabbing;
+}
+.tools,
+.palette,
+.hint {
+  display: flex;
+  align-items: center;
+}
+.tools {
+  gap: 14px;
+}
+.hint {
+  gap: 10px;
+  color: #adb7cf;
+  font-size: 12px;
+  letter-spacing: 0.03em;
+  margin-right: 7px;
+}
+.hint svg {
+  animation: nudge 2s ease-in-out infinite;
+}
+.palette {
+  border: 1px solid #ffffff20;
+  background: #10132399;
+  border-radius: 40px;
+  padding: 0 4px;
+}
+.home .palette button {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 39px;
+  height: 42px;
+  border: 0;
+  background: none;
+}
+.palette i {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: linear-gradient(
+    138deg,
+    #fff,
+    #5fdcff 19%,
+    #2357ec 45%,
+    #110b59 55%,
+    #ab63ff 83%
+  );
+  box-shadow: 0 1px 4px #ffffff88 inset;
+  transition: scale 0.3s;
+}
+.palette button:nth-child(2) i {
+  background: repeating-linear-gradient(
+    162deg,
+    #43f9c1 0,
+    #047f93 3px,
+    #72e6ed 4px
+  );
+}
+.palette button:nth-child(3) i {
+  background: radial-gradient(
+    circle at 40% 35%,
+    #fff5ad,
+    #ff9544 28%,
+    #e63860 59%,
+    #8b1d68 83%
+  );
+}
+.palette button:before {
+  content: "";
+  position: absolute;
+  width: 29px;
+  height: 29px;
+  border-radius: 50%;
+  border: 1px solid transparent;
+  transition: border-color 0.3s;
+}
+.palette button[aria-pressed="true"]:before {
+  border-color: #ebf7ff;
+}
+.palette button:hover i {
+  scale: 1.12;
+}
+.palette span {
+  pointer-events: none;
+  position: absolute;
+  bottom: calc(100% + 12px);
+  background: #101222ee;
+  border: 1px solid #ffffff1f;
+  font-size: 12px;
+  padding: 4px 10px;
+  border-radius: 10px;
+  color: white;
+  opacity: 0;
+  translate: 0 5px;
+  transition:
+    opacity 0.2s,
+    translate 0.2s;
+}
+.palette button:is(:hover, :focus-visible) span {
+  opacity: 1;
+  translate: 0;
+}
+.home[data-rest="true"] *,
+.home[data-rest="true"] *:before,
+.home[data-rest="true"] *:after {
+  animation-play-state: paused;
+}
+.home[data-rest="true"] .line,
+.home[data-rest="true"] :global(.label),
+.home[data-rest="true"] :global(.intro),
+.home[data-rest="true"] :global(.actions) {
+  animation: none;
+}
+@keyframes lift {
+  from {
+    opacity: 0;
+    transform: translateY(26px) rotateX(-15deg);
+    filter: blur(8px);
+  }
+}
+@keyframes orbit {
+  from {
+    rotate: -4deg;
+  }
+  to {
+    rotate: 5deg;
+  }
+}
+@keyframes glint {
+  to {
+    background-position: 65% 50%;
+  }
+}
+@keyframes nudge {
+  50% {
+    translate: 3px 0;
+  }
+}
+@keyframes sparkle {
+  to {
+    opacity: 0.05;
+  }
+}
+@keyframes breathe {
+  to {
+    scale: 1.12;
+    opacity: 0.8;
+  }
+}
+@media (max-width: 760px) {
+  .home:before {
+    background:
+      radial-gradient(
+        ellipse 64% 30% at 50% 71%,
+        color-mix(in srgb, var(--light) 29%, #060711),
+        transparent
+      ),
+      #05070f;
+  }
+  .tools {
+    gap: 8px;
+  }
+  .hint {
+    display: none;
+  }
+  .home :global(.base a) {
+    letter-spacing: 0.09em;
+    font-size: 9px;
+    gap: 8px;
+  }
+  .home .palette button {
+    width: 36px;
+    height: 40px;
+  }
+}
+@media (max-width: 360px) {
+  .home :global(.base a) {
+    font-size: 0;
+  }
+}
